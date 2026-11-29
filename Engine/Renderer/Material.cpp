@@ -37,12 +37,22 @@ namespace nu
 		// texture slots in sampler order, slot 0 = register(t0, space2)
 		JSON_READ_NAME(document, "textures", m_textureSlots);
 
-		m_defaultTexture = Resources().Get<Texture>("textures/default.png", renderer);
-		if (!m_defaultTexture)
+
+		for (const auto textureSlot : m_textureSlots)
 		{
-			std::cerr << "Could not load default texture for Material: " << filename << std::endl;
-			return false;
+			auto texture = (textureSlot == "normal_map") ?
+				Resources().Get<Texture>("textures/normal.png", renderer) :
+				Resources().Get<Texture>("textures/default.png", renderer);
+
+			if (!texture)
+			{
+				std::cerr << "Could not load default texture for Material: " << filename << std::endl;
+				return false;
+			}
+
+			m_defaultTextures.push_back(texture);
 		}
+
 
 		// shaders
 		// SDL GPU needs the exact number of uniform buffers / samplers each shader declares,
@@ -86,5 +96,19 @@ namespace nu
 	{
 		auto it = std::find(m_textureSlots.begin(), m_textureSlots.end(), name);
 		return (it != m_textureSlots.end()) ? (int)std::distance(m_textureSlots.begin(), it) : -1;
+	}
+	void Material::UpdateGui()
+	{
+		ImGui::TextColored({ 0, 1, 0, 1 }, "Shaders");
+		ImGui::Separator();
+		ImGui::Text("Vertex Shader: %s", m_vertexShader ? m_vertexShader->GetName().c_str() : "None");
+		ImGui::Text("Fragment Shader: %s", m_fragmentShader ? m_fragmentShader->GetName().c_str() : "None");
+
+		ImGui::TextColored({ 0, 1, 0, 1 }, "Texture Slots");
+		ImGui::Separator();
+		for (size_t i = 0; i < m_textureSlots.size(); i++)
+		{
+			ImGui::Text("TextureSlot [%d] - %s", i, m_textureSlots[i].c_str());
+		}
 	}
 }

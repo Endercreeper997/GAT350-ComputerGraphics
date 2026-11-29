@@ -1,22 +1,9 @@
-cbuffer Uniforms : register(b0, space3)
+#include "uniforms.hlsli"
+ 
+TextureCube<float4> cubemap_Texture : register(t0, FRAGMENT_TEXTURE_SPACE);
+SamplerState cubemap_Sampler : register(s0, FRAGMENT_TEXTURE_SPACE);
+ 
+float4 main(float3 dir : TEXCOORD0) : SV_Target0
 {
-    float4 color;
-}
-
-struct Input
-{
-    float4 color : TEXCOORD0;
-};
-
-struct Output
-{
-	float4 color : SV_Target0;
-};
-
-Output main(Input input)
-{
-	Output output;
-    output.color = input.color; 
-
-	return output;
+    return cubemap_Texture.Sample(cubemap_Sampler, dir);
 }
