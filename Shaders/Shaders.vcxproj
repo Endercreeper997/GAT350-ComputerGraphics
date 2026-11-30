@@ -92,10 +92,11 @@
     <FxCompile Include="multi.frag.hlsl" />
     <FxCompile Include="phong-normal.frag.hlsl" />
     <FxCompile Include="phong.frag.hlsl" />
-    <FxCompile Include="phong.frag.reflect-refract.hlsl" />
+    <FxCompile Include="reflect.frag.hlsl" />
     <FxCompile Include="phong.vert.hlsl" />
-    <FxCompile Include="phong.vert.reflect-refract.hlsl" />
+    <FxCompile Include="reflect.vert.hlsl" />
     <FxCompile Include="position.vert.hlsl" />
+    <FxCompile Include="refract.vert.hlsl" />
     <FxCompile Include="skybox.vert.hlsl" />
     <FxCompile Include="unlit.frag.hlsl" />
     <FxCompile Include="unlit.vert.hlsl" />

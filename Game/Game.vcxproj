@@ -194,6 +194,10 @@
     <None Include="..\Build\Assets\materials\phong-default.material.json" />
     <None Include="..\Build\Assets\materials\phong-normal.material.json" />
     <None Include="..\Build\Assets\materials\phong.material.json" />
+    <None Include="..\Build\Assets\materials\reflection.instance.json" />
+    <None Include="..\Build\Assets\materials\reflection.material.json" />
+    <None Include="..\Build\Assets\materials\refraction.instance.json" />
+    <None Include="..\Build\Assets\materials\refraction.material.json" />
     <None Include="..\Build\Assets\materials\skybox.instance.json" />
     <None Include="..\Build\Assets\materials\skybox.material.json" />
     <None Include="..\Build\Assets\materials\squirrel.instance.json" />

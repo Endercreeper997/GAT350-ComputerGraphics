@@ -43,10 +43,13 @@
     <FxCompile Include="skybox.vert.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="phong.frag.reflect-refract.hlsl">
+    <FxCompile Include="reflect.frag.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
-    <FxCompile Include="phong.vert.reflect-refract.hlsl">
+    <FxCompile Include="reflect.vert.hlsl">
+      <Filter>Shaders</Filter>
+    </FxCompile>
+    <FxCompile Include="refract.vert.hlsl">
       <Filter>Shaders</Filter>
     </FxCompile>
   </ItemGroup>
