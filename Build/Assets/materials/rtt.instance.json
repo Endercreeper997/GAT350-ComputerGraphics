@@ -1,0 +1,8 @@
+{
+	"type": "material_instance",
+	"material": "materials/phong.material.json",
+	"textures": {
+		"base_map": "textures/ogre_diffuse.bmp",
+		"normal_map": "textures/ogre_normal.bmp"
+	}
+}

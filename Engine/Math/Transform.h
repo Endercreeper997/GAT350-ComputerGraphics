@@ -41,8 +41,10 @@ namespace nu
         {
             JSON_READ(value, position);
 
-            glm::vec3 euler;
+            glm::vec3 euler{ 0.0f };
             JSON_READ_NAME(value, "rotation", euler);
+            SetRotation(euler);
+
             JSON_READ(value, scale);
         }
 

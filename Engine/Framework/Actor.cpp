@@ -116,7 +116,12 @@ namespace nu
 
     void Actor::UpdateGui()
     {
-        ImGui::Checkbox("##Active", &m_active);
+        
+        if(ImGui::Checkbox("##Active", &m_active))
+        { 
+            //std::cout << "Active changed to: " << m_active << std::endl;  
+        }
+
         ImGui::SameLine();
 
         Object::UpdateGui();
