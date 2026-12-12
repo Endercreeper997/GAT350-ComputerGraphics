@@ -29,7 +29,7 @@ float4 main(Input input) : SV_Target0
     if (material.iparams[0] & WAVE)
     {
         // wavy/warp    
-        uv.x = uv.x + sin((frame.time * 3.0) + (uv.y * 20.0)) * 0.01;
+        uv.x = uv.x + sin((frame.time * 1.0) + (uv.y * 5.0)) * 0.01;
     }
         
     if (material.iparams[0] & PIXELATE)
